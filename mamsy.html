@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Mama, dengan Segenap Cinta</title>
+
+<!-- ============================================================
+  CARA MENGEDIT (BACA SEBENTAR):
+  - Semua bagian yang bisa kamu ganti ditandai komentar:
+        GANTI TEKS/GAMBAR/MUSIK DI SINI
+  - Cari komentar itu (Ctrl+F) untuk menemukan teks, foto, & musik.
+  - Cukup simpan file ini sebagai index.html lalu buka di browser.
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+
+<style>
+  :root{
+    --cream:#F8F5FC;
+    --cream-2:#EFE9F8;
+    --rose:#C4B0E6;
+    --rose-deep:#8E6FC0;
+    --ink:#35294A;
+    --ink-soft:#6B5F82;
+    --gold:#CFA85A;
+    --shadow:0 18px 50px -18px rgba(60,40,100,.35);
+    --shadow-soft:0 10px 30px -14px rgba(60,40,100,.3);
+    --radius:22px;
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+    --body:'Lora',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(214,198,240,.35), transparent 60%),
+      radial-gradient(900px 600px at -10% 40%, rgba(196,176,230,.22), transparent 60%),
+      radial-gradient(1000px 700px at 100% 85%, rgba(214,198,240,.28), transparent 60%),
+      var(--cream);
+    background-attachment:fixed;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.locked{overflow:hidden}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* ---------- Atmosfer latar: bokeh & kelopak ---------- */
+  #ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .bokeh{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle, rgba(232,218,255,.75), rgba(232,218,255,0) 70%);
+    filter:blur(6px);opacity:.45;
+  }
+  .petal{
+    position:absolute;top:-30px;
+    width:14px;height:14px;
+    background:linear-gradient(135deg,#DCCDF3,#C4B0E6);
+    border-radius:150% 0 150% 0;
+    opacity:.75;
+    box-shadow:0 2px 6px rgba(142,111,192,.25);
+  }
+  main,header,section,footer{position:relative;z-index:1}
+
+  /* ---------- Splash ---------- */
+  #splash{
+    position:fixed;inset:0;z-index:100;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:2rem;
+    background:
+      radial-gradient(700px 500px at 50% 40%, rgba(232,218,255,.55), transparent 65%),
+      linear-gradient(180deg,#F6F0FF,#E6DCF5);
+  }
+  .splash-inner{max-width:520px}
+  .splash-heart{font-size:2.6rem;color:var(--rose-deep);display:inline-block;animation:beat 2.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .splash-inner h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:1rem 0 .8rem}
+  .splash-inner p{font-family:var(--body);color:var(--ink-soft);font-size:1.05rem;margin-bottom:2rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:1rem 2rem;border-radius:999px;
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff;font-weight:600;font-size:1rem;letter-spacing:.02em;
+    box-shadow:0 14px 30px -10px rgba(142,111,192,.7);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 36px -12px rgba(142,111,192,.8)}
+  .btn.gold{background:linear-gradient(135deg,#E2C47E,var(--gold));box-shadow:0 14px 30px -10px rgba(207,168,90,.7)}
+
+  /* ---------- Tombol musik ---------- */
+  #music{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:54px;height:54px;border-radius:50%;
+    background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+    box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--rose-deep);font-size:1.2rem;
+    transition:transform .3s ease;
+    border:1px solid rgba(196,176,230,.5);
+  }
+  #music:hover{transform:scale(1.08)}
+  #music.playing .ico-play{display:none}
+  #music:not(.playing) .ico-pause{display:none}
+  #music.playing{animation:pulse 3s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:var(--shadow-soft)}50%{box-shadow:0 0 0 10px rgba(196,176,230,.25)}}
+  #toast{
+    position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);z-index:70;
+    background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+    font-size:.85rem;opacity:0;pointer-events:none;transition:all .4s ease;max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.5rem 4rem;
+  }
+  .hero::before{
+    content:"";position:absolute;width:min(720px,90vw);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, rgba(222,206,250,.55), rgba(222,206,250,0) 65%);
+    z-index:-1;top:50%;left:50%;transform:translate(-50%,-55%);
+  }
+  .eyebrow{
+    font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:600;line-height:1.1;
+    font-size:clamp(2.8rem,10vw,6.4rem);
+  }
+  .hero h1 .word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}
+  .hero h1 .word span{display:inline-block}
+  .hero h1 em{font-style:italic;color:var(--rose-deep)}
+  .hero .lead{
+    font-family:var(--body);font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--ink-soft);
+    max-width:620px;margin:1.8rem auto 0;
+  }
+  .scroll-hint{margin-top:3rem;font-size:.8rem;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+  .scroll-hint span{display:block;width:1px;height:46px;margin:.8rem auto 0;background:linear-gradient(var(--rose-deep),transparent);animation:drip 2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- Judul bagian ---------- */
+  .section{padding:6rem 1.5rem}
+  .wrap{max-width:1100px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:4rem}
+  .section-head small{display:block;color:var(--gold);font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;margin-bottom:.8rem}
+  .section-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5vw,3.2rem);line-height:1.2}
+  .section-head p{font-family:var(--body);color:var(--ink-soft);max-width:560px;margin:1rem auto 0}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;max-width:900px;margin:0 auto;padding:1rem 0}
+  .tl-line{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:rgba(196,176,230,.35);border-radius:3px}
+  .tl-fill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(var(--rose),var(--gold));border-radius:3px;transform-origin:top;transform:scaleY(0)}
+  .tl-item{position:relative;width:50%;padding:0 3rem 3.5rem 0}
+  .tl-item:nth-child(odd){text-align:right}
+  .tl-item:nth-child(even){margin-left:50%;padding:0 0 3.5rem 3rem}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{
+    position:absolute;top:.4rem;right:-9px;width:18px;height:18px;border-radius:50%;
+    background:var(--cream);border:4px solid var(--rose-deep);box-shadow:0 0 0 6px rgba(196,176,230,.3);
+  }
+  .tl-item:nth-child(even) .tl-dot{right:auto;left:-9px}
+  .tl-card{
+    background:rgba(255,255,255,.7);border:1px solid rgba(196,176,230,.35);
+    border-radius:var(--radius);padding:1.5rem 1.6rem;box-shadow:var(--shadow-soft);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .tl-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .tl-year{font-family:var(--serif);font-style:italic;color:var(--rose-deep);font-size:1.1rem}
+  .tl-card h3{font-family:var(--serif);font-size:1.35rem;margin:.2rem 0 .5rem}
+  .tl-card p{font-family:var(--body);color:var(--ink-soft);font-size:.98rem}
+
+  /* ---------- Galeri ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+  .photo{
+    background:#fff;padding:.8rem .8rem 1.3rem;border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);border:1px solid rgba(196,176,230,.3);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+  }
+  .photo:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow)}
+  .photo .frame{
+    aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;
+    background:linear-gradient(135deg,#E4DAF5,#F3EAD6);
+  }
+  .photo .frame::after{content:"♥";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:rgba(255,255,255,.7);z-index:0}
+  .photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+  .photo:hover img{transform:scale(1.06)}
+  .photo .cap{padding:1rem .4rem 0}
+  .photo .date{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .photo .cap p{font-family:var(--body);font-size:.95rem;color:var(--ink-soft);margin-top:.3rem}
+
+  /* ---------- Surat ---------- */
+  .letter-stage{max-width:720px;margin:0 auto;text-align:center}
+  .envelope{
+    position:relative;width:min(380px,88vw);height:240px;margin:0 auto;perspective:900px;
+    cursor:pointer;display:block;
+  }
+  .env-back{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#D0BDEC,var(--rose));box-shadow:var(--shadow)}
+  .env-front{
+    position:absolute;inset:0;border-radius:14px;z-index:3;
+    background:
+      linear-gradient(to bottom right, transparent 49.6%, rgba(255,255,255,.35) 50%) left bottom/50% 55% no-repeat,
+      linear-gradient(to bottom left, transparent 49.6%, rgba(255,255,255,.35) 50%) right bottom/50% 55% no-repeat;
+    pointer-events:none;
+  }
+  .env-flap{
+    position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;
+    background:linear-gradient(180deg,#D6C6F0,#BFA8E4);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:14px 14px 0 0;
+  }
+  .env-seal{
+    position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:5;
+    width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#E2C47E,var(--gold));
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    box-shadow:0 6px 14px rgba(60,40,100,.35);
+  }
+  .env-hint{margin-top:1.4rem;font-size:.85rem;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase}
+  .letter-wrap{height:0;overflow:hidden}
+  .letter{
+    margin-top:2.5rem;text-align:left;
+    background:#FDFBFF;border-radius:var(--radius);padding:clamp(1.8rem,5vw,3.2rem);
+    box-shadow:var(--shadow);border:1px solid rgba(207,168,90,.25);
+    background-image:repeating-linear-gradient(transparent,transparent 33px,rgba(196,176,230,.12) 34px);
+  }
+  .letter h3{font-family:var(--serif);font-size:1.7rem;margin-bottom:1.2rem;color:var(--rose-deep);font-style:italic}
+  .letter p{font-family:var(--body);font-size:1.06rem;margin-bottom:1.1rem;color:var(--ink)}
+  .letter .sign{font-family:var(--serif);font-style:italic;font-size:1.25rem;margin-top:1.6rem;color:var(--rose-deep)}
+
+  .prayers{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:4rem}
+  .prayer{
+    text-align:left;padding:1.8rem;border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(240,233,250,.85));
+    border:1px solid rgba(207,168,90,.3);box-shadow:var(--shadow-soft);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .prayer:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .prayer .no{font-family:var(--serif);font-size:2rem;color:var(--gold);line-height:1}
+  .prayer h4{font-family:var(--serif);font-size:1.25rem;margin:.5rem 0}
+  .prayer p{font-family:var(--body);color:var(--ink-soft);font-size:.98rem}
+
+  /* ---------- Penutup ---------- */
+  .finale{text-align:center;padding:7rem 1.5rem 8rem}
+  .finale h2{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem}
+  .finale p{font-family:var(--body);color:var(--ink-soft);max-width:520px;margin:0 auto 2.2rem}
+  footer{text-align:center;padding:2rem 1rem 3rem;color:var(--ink-soft);font-size:.85rem}
+
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+  #modal{
+    position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:1.2rem;
+    background:rgba(53,41,74,.55);backdrop-filter:blur(6px);opacity:0;
+  }
+  .modal-card{
+    position:relative;max-width:560px;width:100%;max-height:88vh;overflow:auto;
+    background:linear-gradient(170deg,#FDFBFF,#EEE6F9);
+    border-radius:28px;padding:clamp(2rem,6vw,3.2rem);text-align:center;
+    box-shadow:0 30px 80px -20px rgba(53,41,74,.6);border:1px solid rgba(207,168,90,.35);
+  }
+  .modal-card .heart{font-size:2.4rem;color:var(--rose-deep)}
+  .modal-card h3{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.3rem);margin:.6rem 0 1rem}
+  .modal-card p{font-family:var(--body);color:var(--ink);margin-bottom:1rem}
+  .modal-close{position:absolute;top:14px;right:16px;font-size:1.6rem;color:var(--ink-soft);width:40px;height:40px;border-radius:50%}
+  .modal-close:hover{background:rgba(196,176,230,.3)}
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:767px){
+    .gallery{grid-template-columns:1fr;gap:1.6rem}
+    .prayers{grid-template-columns:1fr}
+    .section{padding:4.5rem 1.2rem}
+    .tl-line{left:14px;transform:none}
+    .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 2.5rem 2.8rem;text-align:left}
+    .tl-dot,.tl-item:nth-child(even) .tl-dot{left:5px;right:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .splash-heart,.scroll-hint span,#music.playing{animation:none}
+  }
+</style>
+</head>
+
+<body class="locked">
+
+<!-- Latar: titik cahaya hangat (bokeh) & kelopak bunga diisi oleh JavaScript -->
+<div id="ambient" aria-hidden="true"></div>
+
+<!-- ============ SPLASH ============ -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-heart">❀</div>
+    <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : sambutan layar pembuka -->
+    <h1>Ada sesuatu yang kecil, <br>dibuat khusus untuk Mama.</h1>
+    <p>Sebuah rumah kecil di layar, berisi kenangan, terima kasih, dan doa-doa yang tak pernah cukup diucapkan.</p>
+    <button class="btn" id="openBtn">Buka Hadiah untuk Mama <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<!-- ============ MUSIK ============ -->
+<!--
+  GANTI TEKS/GAMBAR/MUSIK DI SINI : cara memasukkan musik sendiri
+  1. Buat folder bernama "musik" di sebelah file index.html ini.
+  2. Taruh file MP3 lagu favorit Mama di dalamnya, misal: musik/lagu-mama.mp3
+  3. Pastikan nama file di atribut src di bawah sama persis.
+  Kalau file belum ada, halaman tetap berjalan normal (hanya muncul pesan kecil).
+-->
+<audio id="bgm" loop preload="none" src="bunda.mp3"></audio>
+<button id="music" aria-label="Putar atau jeda musik" title="Musik latar">
+  <span class="ico-play">♪</span><span class="ico-pause">❚❚</span>
+</button>
+<div id="toast" role="status"></div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="hero">
+    <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : teks hero -->
+    <div class="eyebrow" data-hero>Untuk Mama tercinta</div>
+    <h1 id="heroTitle" aria-label="Selamat Ulang Tahun, Mama">
+      <span class="word"><span>Selamat</span></span>
+      <span class="word"><span>Ulang</span></span>
+      <span class="word"><span>Tahun,</span></span><br>
+      <span class="word"><em><span>Mama</span></em></span>
+    </h1>
+    <p class="lead" data-hero>
+      Terima kasih sudah menjadi rumah yang selalu pulang ke hati kami. Hari ini, izinkan anakmu ini
+      berhenti sejenak dan mengatakan: Mama adalah hadiah terbaik dalam hidupku.
+    </p>
+    <div class="scroll-hint" data-hero>Gulir perlahan<span></span></div>
+  </header>
+
+  <!-- ============ TIMELINE ============ -->
+  <section class="section" id="timeline">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <small>Perjalanan</small>
+        <h2>Timeline Kenangan</h2>
+        <p>Beberapa momen sederhana yang diam-diam menjadi paling berharga.</p>
+      </div>
+
+      <div class="timeline" id="tlWrap">
+        <div class="tl-line"><div class="tl-fill" id="tlFill"></div></div>
+
+        <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : isi tiap momen (tahun, judul, cerita). Salin blok .tl-item untuk menambah. -->
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">Dulu sekali</div>
+            <h3>Pelukan yang pertama</h3>
+            <p>Sebelum aku tahu cara mengucapkan terima kasih, Mama sudah lebih dulu memelukku dan menjaga tidurku semalaman.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">Masa kecil</div>
+            <h3>Aroma dapur di pagi hari</h3>
+            <p>Suara wajan, wangi nasi hangat, dan sarapan yang selalu siap sebelum aku sempat meminta. Itu cara Mama berkata sayang.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">Hari-hari sekolah</div>
+            <h3>Menunggu di depan pintu</h3>
+            <p>Seberapa pun larutnya aku pulang, lampu teras selalu menyala dan Mama selalu bertanya, “Sudah makan, Nak?”</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">Saat aku jatuh</div>
+            <h3>Nasihat yang menguatkan</h3>
+            <p>Mama tidak pernah mengajariku untuk tak pernah jatuh, tapi mengajariku bahwa selalu ada tangan yang siap membantuku bangkit.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">Hari ini</div>
+            <h3>Masih sama hangatnya</h3>
+            <p>Waktu berjalan, rambut dan cerita kita bertambah. Tapi pelukan Mama tetap tempat paling aman untuk pulang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERI ============ -->
+  <section class="section" id="galeri">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <small>Potret</small>
+        <h2>Galeri Kenangan</h2>
+        <p>.</p>
+      </div>
+
+      <div class="gallery">
+        <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : ganti src dengan foto sendiri (misal "foto/mama1.jpg"), lalu ubah tanggal & cerita -->
+        <figure class="photo" data-card>
+          <div class="frame"><img loading="lazy" alt="Bunga mawar muda yang lembut" src="pantai.jpeg" onerror="this.style.display='none'"></div>
+          <figcaption class="cap"><div class="date">5 februari 2024</div><p>frist time pulang maumere setelah puluhan tahun merantau.</p></figcaption>
+        </figure>
+        <figure class="photo" data-card>
+          <div class="frame"><img loading="lazy" alt="Tangan keluarga saling menggenggam" src="lebaran3.jpeg" onerror="this.style.display='none'"></div>
+          <figcaption class="cap"><div class="date">Lebaran 10 april 2024</div><p>moment yang akan menjadi sejara sepanjang masa.</p></figcaption>
+        </figure>
+        <figure class="photo" data-card>
+          <div class="frame"><img loading="lazy" alt="Meja makan dengan masakan rumah" src="bali.jpeg" onerror="this.style.display='none'"></div>
+          <figcaption class="cap"><div class="date">p, info healing?</div><p>bandara bali 17 februari 2024.</p></figcaption>
+        </figure>
+        <figure class="photo" data-card>
+          <div class="frame"><img loading="lazy" alt="Keluarga berkumpul dalam cahaya sore" src="steak.jpeg" onerror="this.style.display='none'"></div>
+          <figcaption class="cap"><div class="date">Liburan keluarga</div><p>Ikuti kemauan ibu bos, katanya pengen makan steak.</p></figcaption>
+        </figure>
+        <figure class="photo" data-card>
+          <div class="frame"><img loading="lazy" alt="Hamparan bunga dalam cahaya lembut" src="lebaran.jpeg" onerror="this.style.display='none'"></div>
+          <figcaption class="cap"><div class="date">Lebaran 2025</div><p>haapy eid mubarak.</p></figcaption>
+        </figure>
+        <figure class="photo" data-card>
+          <div class="frame"><img loading="lazy" alt="Karangan bunga pastel" src="bandara.jpeg" onerror="this.style.display='none'"></div>
+          <figcaption class="cap"><div class="date">antar maba wkwkwk</div><p>momen bahagia menuju kampus putih.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SURAT & DOA ============ -->
+  <section class="section" id="surat">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <small>Dari hati</small>
+        <h2>Surat &amp; Doa untuk Mama</h2>
+      </div>
+
+      <div class="letter-stage">
+        <div data-reveal>
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-controls="letterWrap" aria-label="Buka atau tutup surat">
+            <div class="env-back"></div>
+            <div class="env-flap" id="envFlap"></div>
+            <div class="env-seal">♥</div>
+            <div class="env-front"></div>
+          </div>
+          <div class="env-hint" id="envHint">Ketuk amplop untuk membuka surat</div>
+        </div>
+
+        <div class="letter-wrap" id="letterWrap">
+          <article class="letter">
+            <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : isi surat untuk Mama -->
+            <h3>Untuk Mama yang kusayangi,</h3>
+            <p>Aku sering lupa bilang, tapi hari ini aku ingin menuliskannya pelan-pelan: terima kasih, Ma. Terima kasih untuk semua pagi yang Mama mulai lebih awal dari kami, dan untuk semua malam yang Mama akhiri paling akhir.</p>
+            <p>Dulu aku mengira kasih sayang itu hal besar: hadiah, pesta, atau kata-kata indah. Ternyata kasih sayang itu semangkuk sup hangat saat aku demam, selimut yang tiba-tiba sudah menyelimutiku, dan telepon singkat hanya untuk memastikan aku sampai dengan selamat.</p>
+            <p>Maaf untuk semua kali aku bersuara terlalu tinggi, pulang terlalu larut, atau sibuk sampai lupa menelepon. Mama tidak pernah menagihnya. Mama hanya terus menunggu dengan pintu yang tak pernah benar-benar dikunci.</p>
+            <p>Nasihat-nasihat Mama dulu terasa cerewet. Sekarang aku tahu, itu peta kecil yang Mama selipkan di sakuku supaya aku tak tersesat. Dan setiap kali aku sungguh tersesat, suara Mama-lah yang menuntunku pulang.</p>
+            <p>Di hari ulang tahun Mama, aku tidak meminta Mama melakukan apa-apa. Cukup duduk, nikmati teh hangatnya, dan biarkan kami yang kali ini merawat Mama, walau seumur hidup pun tak akan cukup membalasnya.</p>
+            <p>Aku sayang Mama. Lebih dari yang bisa ditulis surat mana pun.</p>
+            <div class="sign">Misbahuddin said S.kom ♥</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="prayers">
+        <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : kartu doa. Salin blok .prayer untuk menambah. -->
+        <div class="prayer" data-card>
+          <div class="no">♥</div><h4>Sehat yang Panjang</h4>
+          <p>Ya Allah, panjangkanlah usia Mama dalam sehat dan bahagia, kuatkan langkahnya, tenangkan hatinya, dan ringankan setiap lelahnya.</p>
+        </div>
+        <div class="prayer" data-card>
+          <div class="no">♥♥</div><h4>Hati yang Tenang</h4>
+          <p>Semoga Mama selalu dikelilingi rasa damai. Semoga kekhawatiran Mama tentang kami diganti dengan keyakinan bahwa kami baik-baik saja.</p>
+        </div>
+        <div class="prayer" data-card>
+          <div class="no">♥♥♥</div><h4>Rezeki yang Lapang</h4>
+          <p>Semoga rezeki Mama dicukupkan dan dilapangkan, dan semoga setiap kebaikan Mama kembali berlipat dalam bentuk yang paling Mama butuhkan.</p>
+        </div>
+        <div class="prayer" data-card>
+          <div class="no">♥♥♥♥</div><h4>Bahagia selalu</h4>
+          <p>Semoga kami diberi kesempatan membuat Mama bangga, dan semoga tawa Mama selalu menjadi suara paling sering terdengar di rumah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KEJUTAN PENUTUP ============ -->
+  <section class="finale" id="finale">
+    <div data-reveal>
+      <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : teks sebelum tombol kejutan -->
+      <h2>Satu hal lagi, Ma…</h2>
+      <p>Ada sedikit kejutan di balik tombol ini. Bukan kado mahal, hanya pesan terakhir dari hati yang penuh sayang.</p>
+      <button class="btn gold" id="surpriseBtn">Buka Kejutan ✦</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : tulisan kaki halaman -->
+  Disusun & debugging dengan sepenuh hati, untuk Mama. ♥
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Modal pesan penutup -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" data-lenis-prevent>
+    <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+    <div class="heart">❀</div>
+    <!-- GANTI TEKS/GAMBAR/MUSIK DI SINI : pesan penutup spesial -->
+    <h3 id="modalTitle">Selamat Ulang Tahun, Mama</h3>
+    <p>Terima kasih sudah menjadi cahaya kecil yang menerangi setiap langkah kami, dan menjadi rumah paling hangat di dunia ini.</p>
+    <p>Apa pun yang terjadi, Mama selalu punya tempat paling istimewa di hati kami. Hari ini, besok, dan selamanya.</p>
+    <p><strong style="font-family:var(--serif);font-style:italic;color:var(--rose-deep);font-size:1.2rem">Aku sayang Mama. Sehat dan bahagia selalu.</strong></p>
+    <button class="btn" id="modalDone" style="margin-top:1rem">Peluk jauh untuk Mama ♥</button>
+  </div>
+</div>
+
+<!-- ============ LIBRARY (CDN) ============ -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(s,ctx){return (ctx||document).querySelector(s)};
+  var $$ = function(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s))};
+
+  var isMobile = window.matchMedia('(max-width:767px)').matches;
+  var reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  var hasLenis = typeof window.Lenis !== 'undefined';
+
+  var splash = $('#splash'), openBtn = $('#openBtn');
+  var audio = $('#bgm'), musicBtn = $('#music'), toastEl = $('#toast');
+  var lenis = null;
+
+  /* ---------- Toast ---------- */
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){toastEl.classList.remove('show')},3200);
+  }
+
+  /* ---------- Fallback bila library gagal dimuat: semua konten tetap terlihat ---------- */
+  function unlockBasic(){
+    document.body.classList.remove('locked');
+    splash.style.display = 'none';
+  }
+  if(!hasGSAP){
+    openBtn.addEventListener('click', function(){ unlockBasic(); playMusic(); });
+    initMusicButton(); initLetterBasic(); initFinaleBasic();
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Lenis + GSAP ScrollTrigger (sinkronisasi) ---------- */
+  if(hasLenis && !reduced){
+    lenis = new Lenis({
+      duration: 1.5,                                   // makin besar = makin "berat" & mewah
+      easing: function(t){return Math.min(1, 1.001 - Math.pow(2, -10 * t))},
+      smoothWheel: true
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop(); // dikunci sampai splash dibuka
+  }
+  function stopScroll(){ if(lenis) lenis.stop(); else document.body.classList.add('locked'); }
+  function startScroll(){ if(lenis) lenis.start(); document.body.classList.remove('locked'); }
+
+  /* ---------- Latar: bokeh & kelopak (jumlah dibatasi agar ringan) ---------- */
+  var ambient = $('#ambient');
+  if(!reduced){
+    var bokehN = isMobile ? 6 : 12, petalN = isMobile ? 7 : 14, i;
+    for(i=0;i<bokehN;i++){
+      var b = document.createElement('div'); b.className='bokeh';
+      var s = gsap.utils.random(60,180);
+      b.style.cssText = 'width:'+s+'px;height:'+s+'px;left:'+gsap.utils.random(0,100)+'%;top:'+gsap.utils.random(0,100)+'%';
+      ambient.appendChild(b);
+      gsap.to(b,{x:gsap.utils.random(-40,40),y:gsap.utils.random(-50,50),opacity:gsap.utils.random(.2,.55),
+        duration:gsap.utils.random(5,9),repeat:-1,yoyo:true,ease:'sine.inOut'});
+    }
+    for(i=0;i<petalN;i++){
+      var p = document.createElement('div'); p.className='petal';
+      var ps = gsap.utils.random(9,18);
+      p.style.cssText = 'width:'+ps+'px;height:'+ps+'px;left:'+gsap.utils.random(0,100)+'%';
+      ambient.appendChild(p);
+      (function(el){
+        var fall = function(){
+          gsap.fromTo(el,
+            {y:-40,x:0,rotation:gsap.utils.random(0,180),opacity:0},
+            {y:window.innerHeight+60,x:gsap.utils.random(-120,120),rotation:'+='+gsap.utils.random(240,540),
+             duration:gsap.utils.random(11,20),delay:gsap.utils.random(0,10),ease:'none',
+             onStart:function(){gsap.to(el,{opacity:.75,duration:1.5})},
+             onComplete:fall});
+        };
+        fall();
+      })(p);
+    }
+  }
+
+  /* ---------- Hero: kondisi awal (hanya disembunyikan oleh JS, bukan CSS) ---------- */
+  var heroWords = $$('#heroTitle .word > span, #heroTitle .word > em > span');
+  var heroExtras = $$('[data-hero]');
+  gsap.set(heroWords,{yPercent:110,opacity:0});
+  gsap.set(heroExtras,{y:26,opacity:0});
+
+  function playHero(){
+    var tl = gsap.timeline({defaults:{ease:'power3.out'}});
+    tl.to(heroExtras[0],{y:0,opacity:1,duration:1},0)
+      .to(heroWords,{yPercent:0,opacity:1,duration:1.3,stagger:.14},.15)
+      .to(heroExtras.slice(1),{y:0,opacity:1,duration:1.1,stagger:.2},.9);
+  }
+
+  /* ---------- Musik ---------- */
+  function initMusicButton(){
+    musicBtn.addEventListener('click', function(){
+      if(audio.paused) playMusic(true); else { audio.pause(); musicBtn.classList.remove('playing'); }
+    });
+    audio.addEventListener('pause', function(){musicBtn.classList.remove('playing')});
+    audio.addEventListener('play', function(){musicBtn.classList.add('playing')});
+  }
+  var musicWarned = false;
+  function playMusic(fromButton){
+    try{
+      var pr = audio.play();
+      if(pr && pr.catch){
+        pr.catch(function(){
+          musicBtn.classList.remove('playing');
+          if(fromButton || !musicWarned){
+            musicWarned = true;
+            toast('Musik belum bisa diputar. Pastikan file MP3 sudah ada di folder "musik".');
+          }
+        });
+      }
+    }catch(e){ toast('Musik belum tersedia.'); }
+  }
+  initMusicButton();
+
+  /* ---------- Splash: buka hadiah ---------- */
+  var opened = false;
+  openBtn.addEventListener('click', function(){
+    if(opened) return; opened = true;
+    playMusic();                                      // dipicu oleh klik pengguna, aman untuk autoplay
+    var tl = gsap.timeline();
+    tl.to('.splash-inner',{y:-30,opacity:0,duration:.8,ease:'power2.in'})
+      .to(splash,{yPercent:-100,duration:1.4,ease:'power4.inOut'},'-=.2')
+      .add(function(){
+        splash.style.display='none';
+        startScroll();
+        playHero();
+        ScrollTrigger.refresh();
+      },'-=.5');
+  });
+
+  /* ---------- Reveal berbasis scroll ---------- */
+  gsap.utils.toArray('[data-reveal]').forEach(function(el){
+    gsap.fromTo(el,{y:46,opacity:0},{
+      y:0,opacity:1,duration:1.2,ease:'power3.out',clearProps:'all',
+      scrollTrigger:{trigger:el,start:'top 88%',once:true}
+    });
+  });
+
+  // Timeline: garis terisi mengikuti scroll + kartu muncul satu per satu
+  gsap.to('#tlFill',{scaleY:1,ease:'none',
+    scrollTrigger:{trigger:'#tlWrap',start:'top 70%',end:'bottom 70%',scrub:.6}});
+  gsap.utils.toArray('.tl-item').forEach(function(item,idx){
+    var fromX = isMobile ? 30 : (idx%2===0 ? -60 : 60);
+    gsap.fromTo($('.tl-card',item),{x:fromX,opacity:0},{
+      x:0,opacity:1,duration:1.1,ease:'power3.out',clearProps:'transform,opacity',
+      scrollTrigger:{trigger:item,start:'top 85%',once:true}});
+    gsap.fromTo($('.tl-dot',item),{scale:0},{
+      scale:1,duration:.7,ease:'back.out(2.4)',clearProps:'transform',
+      scrollTrigger:{trigger:item,start:'top 85%',once:true}});
+  });
+
+  // Galeri & kartu doa: muncul bertahap (stagger per baris)
+  ScrollTrigger.batch('[data-card]',{
+    start:'top 90%',once:true,
+    onEnter:function(batch){
+      gsap.fromTo(batch,{y:50,opacity:0,scale:.96},
+        {y:0,opacity:1,scale:1,duration:1,stagger:.15,ease:'power3.out',clearProps:'transform,opacity'});
+    }
+  });
+  // Pastikan konten tidak tersangkut di opacity 0 saat resize
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},250)});
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+
+  /* ---------- Surat interaktif ---------- */
+  var envelope = $('#envelope'), flap = $('#envFlap'), letterWrap = $('#letterWrap'), envHint = $('#envHint');
+  var letterOpen = false, letterBusy = false;
+  function initLetterBasic(){}
+  function toggleLetter(){
+    if(letterBusy) return; letterBusy = true;
+    letterOpen = !letterOpen;
+    envelope.setAttribute('aria-expanded', letterOpen);
+    if(letterOpen){
+      var tl = gsap.timeline({onComplete:function(){letterBusy=false;ScrollTrigger.refresh()}});
+      tl.to(flap,{rotationX:180,duration:.8,ease:'power2.inOut'})
+        .set(flap,{zIndex:1},.4)
+        .to(envelope,{y:-4,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'},.1)
+        .to(letterWrap,{height:'auto',duration:1.2,ease:'power3.inOut'},.5)
+        .fromTo($$('.letter h3, .letter p, .letter .sign'),{y:18,opacity:0},
+                {y:0,opacity:1,duration:.8,stagger:.12,ease:'power2.out'},.9);
+      envHint.textContent = 'Ketuk lagi untuk menutup surat';
+    }else{
+      var tl2 = gsap.timeline({onComplete:function(){letterBusy=false;ScrollTrigger.refresh()}});
+      tl2.to(letterWrap,{height:0,duration:.9,ease:'power3.inOut'})
+         .set(flap,{zIndex:4},'-=.1')
+         .to(flap,{rotationX:0,duration:.7,ease:'power2.inOut'},'-=.2');
+      envHint.textContent = 'Ketuk amplop untuk membuka surat';
+    }
+  }
+  envelope.addEventListener('click', toggleLetter);
+  envelope.addEventListener('keydown', function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLetter()}
+  });
+  gsap.set(flap,{rotationX:0});
+  envelope.addEventListener('mouseenter',function(){
+    if(!letterOpen && !letterBusy) gsap.to(flap,{rotationX:-14,duration:.4,ease:'power2.out'});
+  });
+  envelope.addEventListener('mouseleave',function(){
+    if(!letterOpen && !letterBusy) gsap.to(flap,{rotationX:0,duration:.4,ease:'power2.out'});
+  });
+
+  /* ---------- Kejutan: konfeti + kelopak + modal ---------- */
+  var canvas = $('#confetti'), ctx = canvas.getContext('2d');
+  var parts = [], raf = null;
+  function sizeCanvas(){
+    var dpr = Math.min(window.devicePixelRatio||1,2);
+    canvas.width = window.innerWidth*dpr; canvas.height = window.innerHeight*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  sizeCanvas(); window.addEventListener('resize',sizeCanvas);
+  var palette = ['#C4B0E6','#DCCDF3','#CFA85A','#F6E2A8','#F8F5FC','#8E6FC0'];
+  function burst(){
+    var n = isMobile ? 70 : 130, w = window.innerWidth, h = window.innerHeight;
+    for(var k=0;k<n;k++){
+      var fromLeft = k%2===0;
+      parts.push({
+        x: fromLeft ? -10 : w+10, y: h*gsap.utils.random(.35,.75),
+        vx: (fromLeft?1:-1)*gsap.utils.random(5,15), vy: gsap.utils.random(-16,-5),
+        g: .22, drag: .985,
+        size: gsap.utils.random(6,13), rot: gsap.utils.random(0,6.28), vr: gsap.utils.random(-.2,.2),
+        color: palette[Math.floor(Math.random()*palette.length)],
+        petal: Math.random()<.45, life: 0
+      });
+    }
+    if(!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick(){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    for(var k=parts.length-1;k>=0;k--){
+      var p = parts[k];
+      p.vx*=p.drag; p.vy = p.vy*p.drag + p.g; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life++;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color;
+      ctx.globalAlpha = Math.max(0, 1 - p.life/260);
+      if(p.petal){
+        ctx.beginPath(); ctx.ellipse(0,0,p.size*.6,p.size,0,0,6.283); ctx.fill();
+      }else{
+        ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);
+      }
+      ctx.restore();
+      if(p.y>window.innerHeight+30 || p.life>260) parts.splice(k,1);
+    }
+    if(parts.length) raf = requestAnimationFrame(tick);
+    else { raf=null; ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+
+  var modal = $('#modal');
+  function openModal(){
+    stopScroll();
+    modal.style.display='flex';
+    gsap.to(modal,{opacity:1,duration:.5,ease:'power2.out'});
+    gsap.fromTo('.modal-card',{y:50,scale:.92,opacity:0},{y:0,scale:1,opacity:1,duration:.9,ease:'back.out(1.5)',delay:.1});
+  }
+  function closeModal(){
+    gsap.to(modal,{opacity:0,duration:.4,onComplete:function(){modal.style.display='none';startScroll()}});
+  }
+  $('#surpriseBtn').addEventListener('click',function(){
+    if(!reduced){ burst(); setTimeout(burst,450); }
+    setTimeout(openModal, reduced?0:700);
+  });
+  $('#modalClose').addEventListener('click',closeModal);
+  $('#modalDone').addEventListener('click',function(){ if(!reduced) burst(); closeModal(); });
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.style.display==='flex') closeModal(); });
+
+  function initFinaleBasic(){}
+})();
+</script>
+</body>
+</html>
