@@ -1,0 +1,2 @@
+# whayyyy
+sederhana namun berhargga
